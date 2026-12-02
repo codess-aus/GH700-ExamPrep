@@ -29,6 +29,36 @@ class References(HTMLParser):
             self.links.append(attrs.get("href") or attrs["src"])
 
 
+class StoryScenes(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.scenes = []
+        self.starts = set()
+        self.visible_starts = []
+        self.reading_script = False
+        self.feed(path.read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "details" and "data-act" in attrs:
+            self.scenes.append({"attrs": attrs, "script": "", "script_hidden": False})
+        if tag == "p" and "scene-script" in attrs.get("class", "").split():
+            self.reading_script = True
+            self.scenes[-1]["script_hidden"] = "hidden" in attrs
+        if tag == "button" and "data-pitch-start" in attrs:
+            self.starts.add(int(attrs["data-pitch-start"]))
+            if "hidden" not in attrs:
+                self.visible_starts.append(attrs["data-pitch-start"])
+
+    def handle_data(self, data):
+        if self.reading_script:
+            self.scenes[-1]["script"] += data
+
+    def handle_endtag(self, tag):
+        if tag == "p" and self.reading_script:
+            self.reading_script = False
+
+
 class CourseSiteTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -62,3 +92,20 @@ class CourseSiteTest(unittest.TestCase):
         agent = (self.site / "lessons/19/index.html").read_text(encoding="utf-8")
         self.assertIn("\n# Role\n", agent)
         self.assertNotIn("<h1 id=\"role\"", agent)
+
+    def test_story_has_readable_field_notes_and_an_entry_for_each_act(self):
+        story = StoryScenes(self.site / "index.html")
+        self.assertEqual(story.starts, set(range(1, 7)))
+        self.assertEqual(story.visible_starts, [])
+        self.assertEqual([int(scene["attrs"]["data-act"]) for scene in story.scenes], list(range(1, 7)))
+        durations = []
+        for scene in story.scenes:
+            with self.subTest(act=scene["attrs"]["data-act"]):
+                self.assertTrue(scene["attrs"]["data-scene-heading"])
+                self.assertTrue(scene["attrs"]["data-scene-label"])
+                self.assertFalse(scene["script_hidden"])
+                self.assertGreater(len(scene["script"].strip()), 50)
+                durations.append(int(scene["attrs"]["data-scene-seconds"]))
+        self.assertTrue(all(duration > 0 for duration in durations))
+        self.assertGreaterEqual(sum(durations), 90)
+        self.assertLessEqual(sum(durations), 150)

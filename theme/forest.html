@@ -1,0 +1,99 @@
+{% macro woodland(id) %}
+<svg class="woodland" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="{{ id }}-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#d8e2c3"/><stop offset=".48" stop-color="#a9c5a3"/><stop offset="1" stop-color="#5a876b"/>
+    </linearGradient>
+    <radialGradient id="{{ id }}-sun">
+      <stop stop-color="#fff5c3" stop-opacity=".95"/><stop offset=".22" stop-color="#f8efb9" stop-opacity=".66"/><stop offset="1" stop-color="#e7e9bc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="{{ id }}-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#779b75"/><stop offset="1" stop-color="#284e3b"/>
+    </linearGradient>
+    <linearGradient id="{{ id }}-path" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#e6dca5" stop-opacity=".8"/><stop offset="1" stop-color="#c5c58b" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="{{ id }}-light" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff9cd" stop-opacity=".3"/><stop offset="1" stop-color="#fff9cd" stop-opacity="0"/>
+    </linearGradient>
+    <g id="{{ id }}-fir">
+      <path d="M0-180 10-144 5-145 21-111 13-113 34-77 22-80 46-45 30-49 57-15 35-20 62 8Q28 1 4 9L4 42H-5V9Q-29 1-62 8L-35-20-57-15-30-49-46-45-22-80-34-77-13-113-21-111-5-145-10-144Z"/>
+    </g>
+    <g id="{{ id }}-leaf">
+      <path d="M0 0C11-18 29-20 39-17 37-3 23 10 0 0Z"/>
+      <path d="M3-1 32-14" fill="none" stroke="#bfd3a4" stroke-opacity=".35" stroke-width="1"/>
+    </g>
+  </defs>
+  <rect width="1200" height="720" fill="url(#{{ id }}-sky)"/>
+  <circle class="forest-halo" cx="825" cy="210" r="245" fill="url(#{{ id }}-sun)"/>
+  <circle cx="825" cy="212" r="47" fill="#f7edbb" opacity=".77"/>
+  <g fill="url(#{{ id }}-light)" class="forest-rays">
+    <path d="M792 174 596 626 719 626 827 184Z"/><path d="M849 184 865 625 952 625 858 176Z"/>
+    <path d="M873 165 1036 626 1084 626 880 157Z"/>
+  </g>
+  <path d="M0 398Q158 325 297 386T574 370Q713 300 842 371T1200 333V720H0Z" fill="#93b397" opacity=".8"/>
+  <g fill="#739e84" opacity=".65">
+    <use href="#{{ id }}-fir" transform="translate(343 431) scale(.8)"/>
+    <use href="#{{ id }}-fir" transform="translate(432 421) scale(1.05)"/>
+    <use href="#{{ id }}-fir" transform="translate(528 427) scale(.75)"/>
+    <use href="#{{ id }}-fir" transform="translate(615 419) scale(1.18)"/>
+    <use href="#{{ id }}-fir" transform="translate(714 432) scale(.8)"/>
+    <use href="#{{ id }}-fir" transform="translate(940 424) scale(.83)"/>
+    <use href="#{{ id }}-fir" transform="translate(1032 425) scale(1.14)"/>
+    <use href="#{{ id }}-fir" transform="translate(1125 424) scale(.8)"/>
+  </g>
+  <path d="M0 459Q200 409 362 450T700 447Q901 403 1200 450V720H0Z" fill="#aec8a7" opacity=".52"/>
+  <g class="forest-mist" fill="#dbe8cc" opacity=".24">
+    <ellipse cx="695" cy="469" rx="482" ry="33"/><ellipse cx="980" cy="502" rx="298" ry="26"/>
+  </g>
+  <path d="M0 527Q191 466 369 512T685 493Q922 444 1200 516V720H0Z" fill="url(#{{ id }}-ground)"/>
+  <path class="forest-path" d="M807 482Q787 517 835 546T833 601Q796 642 896 720H1095Q922 649 919 599T856 537Q830 515 839 484Z" fill="url(#{{ id }}-path)"/>
+  <g fill="#376a50" opacity=".9">
+    <use href="#{{ id }}-fir" transform="translate(282 523) scale(1.36)"/>
+    <use href="#{{ id }}-fir" transform="translate(394 527) scale(1.16)"/>
+    <use href="#{{ id }}-fir" transform="translate(501 520) scale(1.52)"/>
+    <use href="#{{ id }}-fir" transform="translate(592 526) scale(.9)"/>
+    <use href="#{{ id }}-fir" transform="translate(1004 520) scale(1.06)"/>
+    <use href="#{{ id }}-fir" transform="translate(1101 530) scale(1.54)"/>
+  </g>
+  <path d="M0 624Q152 551 293 605T590 596Q689 564 777 598L707 720H0Z" fill="#285941"/>
+  <path d="M1200 592Q1104 560 1016 590T905 645L1055 720H1200Z" fill="#254f3b"/>
+  <g fill="none" stroke="#b5cda2" stroke-linecap="round" opacity=".38">
+    <path d="M573 651q18-20 26-35m-13 22q-5-15-1-24M655 687q14-22 18-40m-7 27q-11-8-13-18M1040 656q-15-20-18-37m8 26q9-9 13-19" stroke-width="2"/>
+    <path d="M727 664q20-6 28-17m-11 13q-4-10-1-17M1121 693q-20-14-26-29m14 21q6-12 6-20" stroke-width="1.5"/>
+  </g>
+  <g class="forest-growth" transform="translate(742 609)" fill="none" stroke="#e9e9bd" stroke-linecap="round" stroke-linejoin="round">
+    <path class="growth-stem" d="M0 36Q-5 5 5-25M3 9Q-13-2-23-8M4-8Q18-22 30-23" stroke-width="2.5"/>
+    <path class="growth-leaf growth-leaf-one" d="M-23-8Q-25-28-7-28Q-7-12-23-8Z" fill="#c6d8a4" stroke-width="1.5"/>
+    <path class="growth-leaf growth-leaf-two" d="M30-23Q31-43 13-42Q12-28 30-23Z" fill="#d8e3b2" stroke-width="1.5"/>
+    <ellipse cx="0" cy="38" rx="11" ry="3" fill="#e1dcaa" stroke="none" opacity=".6"/>
+  </g>
+  <g class="forest-near" fill="#173f2d">
+    <path d="M1151-30Q1106 114 1117 247Q1124 360 1098 508L1070 720H1200V-30Z"/>
+    <path d="M1138 229Q1079 151 1001 111L989 122Q1075 186 1122 276ZM1137 342Q1073 274 1015 251L1004 264Q1076 307 1120 389Z"/>
+    <path d="M-30-20H124Q103 108 116 238Q132 427 78 720H-30Z"/>
+    <path d="M92 200Q170 130 249 111L255 126Q172 155 102 244Z"/>
+  </g>
+  <g class="forest-canopy forest-canopy-back" fill="#315e3d">
+    <path d="M565-20Q617 26 691 4Q723 42 781 25Q814 52 863 29Q907 58 948 35Q994 56 1031 25Q1100 41 1147 4L1200-20Z"/>
+    <path d="M-20 13Q35 41 84 19Q126 48 170 24Q225 45 259 14Q301 34 346 5L389-20H-20Z"/>
+  </g>
+  <g class="forest-canopy forest-canopy-front" fill="#224c32">
+    <path d="M679-20Q720 18 764 0Q797 30 836 10Q875 37 911 12Q955 36 990 7Q1031 31 1076 5Q1136 31 1200-9V-20Z"/>
+    <path d="M-20 0Q17 33 55 15Q94 39 127 17Q162 39 203 13Q237 23 267 2L290-20H-20Z"/>
+    <path d="M1200 91Q1159 73 1131 94Q1097 78 1072 102Q1035 92 1012 119Q1041 127 1065 119Q1081 142 1114 127Q1135 145 1168 127L1200 139Z"/>
+  </g>
+  <g class="forest-leaves" fill="#4d7950">
+    <use href="#{{ id }}-leaf" transform="translate(871 46) rotate(23) scale(1.1)"/>
+    <use href="#{{ id }}-leaf" transform="translate(931 49) rotate(65) scale(.95)"/>
+    <use href="#{{ id }}-leaf" transform="translate(1024 57) rotate(110) scale(1.15)"/>
+    <use href="#{{ id }}-leaf" transform="translate(1087 111) rotate(140)"/>
+    <use href="#{{ id }}-leaf" transform="translate(155 41) rotate(35) scale(1.2)"/>
+    <use href="#{{ id }}-leaf" transform="translate(209 40) rotate(95) scale(.9)"/>
+  </g>
+  <g class="forest-motes" fill="#f3edc5">
+    <circle cx="702" cy="367" r="2"/><circle cx="916" cy="351" r="2.5"/><circle cx="780" cy="448" r="1.5"/>
+    <circle cx="988" cy="422" r="1.5"/><circle cx="639" cy="488" r="2"/><circle cx="870" cy="521" r="1.5"/>
+  </g>
+</svg>
+{% endmacro %}

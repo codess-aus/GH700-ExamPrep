@@ -1,0 +1,14 @@
+<div class="page-intro"><div class="section-kicker"><span></span> Assessment / GH-700</div><h1>Practice lab<span>.</span></h1>
+  <p>Make the call in 12 short business scenarios. These original questions are for practice, not actual exam questions.</p></div>
+<form id="quiz" class="quiz">
+  <div class="quiz-bar">{{ icon('target') }} <strong>Knowledge check</strong><span id="answered" class="eyebrow">12 scenarios</span></div>
+  {% for q in config.extra.questions %}{% set n = loop.index %}
+  <fieldset data-answer="{{ q.answer }}"><legend><span class="section-kicker">Scenario {{ '%02d'|format(n) }}</span>{{ q.prompt|e }}</legend>
+    <div class="choices">{% for option in q.options %}<label><input required type="radio" name="question-{{ n }}" value="{{ loop.index0 }}">{{ option|e }}</label>{% endfor %}</div>
+    <div class="feedback" hidden><strong></strong> {{ q.feedback|e }} <a href="{{ ('lessons/%02d/'|format(q.slide))|url }}">Review lesson {{ q.slide }}</a></div>
+  </fieldset>
+  {% endfor %}
+  <div class="actions" id="quiz-actions" hidden><button class="button solid" type="submit">Check my answers {{ icon('arrow', 16) }}</button><button type="reset" class="secondary">Start again</button></div>
+  <p id="score" role="status" tabindex="-1"></p>
+</form>
+<noscript><details><summary>Self-check answer key</summary><ol>{% for q in config.extra.questions %}<li>{{ q.options[q.answer]|e }}. {{ q.feedback|e }}</li>{% endfor %}</ol></details></noscript>

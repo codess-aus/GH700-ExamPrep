@@ -1,0 +1,17 @@
+<section class="exercise project-example" aria-labelledby="project-title">
+  <div class="section-kicker">Northstar / Illustrative project</div>
+  <h2 id="project-title">Delivery operations</h2>
+  <p>Switch views. The presentation changes, but the issues and their status do not.</p>
+  <fieldset class="view-picker"><legend>Project view</legend>
+    <label><input type="radio" name="project-view" value="board" checked> Board</label>
+    <label><input type="radio" name="project-view" value="table"> Table</label>
+  </fieldset>
+  <div class="project-board">
+    {% for lane in page.meta.board %}<div><h3>{{ lane.status }}</h3>
+      {% for number, title in lane['items'] %}<div class="issue-card"><span class="eyebrow">#{{ number }}</span>{{ title|e }}</div>{% endfor %}
+    </div>{% endfor %}
+  </div>
+  <table class="project-table"><caption>Work items by status</caption><thead><tr><th scope="col">Issue</th><th scope="col">Work item</th><th scope="col">Status</th></tr></thead>
+    <tbody>{% for lane in page.meta.board %}{% for number, title in lane['items'] %}<tr><th scope="row">#{{ number }}</th><td>{{ title|e }}</td><td>{{ lane.status }}</td></tr>{% endfor %}{% endfor %}</tbody>
+  </table>
+</section>

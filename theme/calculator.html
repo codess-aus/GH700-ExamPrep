@@ -1,0 +1,11 @@
+<section class="exercise" aria-labelledby="calc-title"><div class="section-kicker">Working example / AUD</div>
+  <h2 id="calc-title">Is Alex’s automation worth it?</h2>
+  <p>Compare the time spent writing each report with the time spent reviewing it.</p>
+  <form id="calculator" hidden><div class="calc-fields">
+    {% for name, label, value, step in [('runs','Monthly reports',4,'1'),('manual','Manual minutes per report',180,'1'),('review','Review minutes per report',30,'1'),('rate','Staff cost per hour (AUD)',80,'0.01'),('cost','AI cost per report (AUD)',4,'0.01')] %}
+    <label>{{ label }}<input type="number" name="{{ name }}" required min="0" step="{{ step }}" value="{{ value }}"></label>
+    {% endfor %}
+  </div></form>
+  <p class="calc-result" id="calc-result" aria-live="polite">Monthly hours saved: 10.0. Net capacity value: $784 AUD. Before: $960. After: $176.</p>
+  <small>Illustrative capacity, not guaranteed cash savings. Excludes implementation, maintenance and failure costs.</small>
+</section>

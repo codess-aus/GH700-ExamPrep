@@ -1,0 +1,26 @@
+{% set slide = page.meta.slide %}{% set act = acts[page.meta.act-1] %}
+<div class="reader-layout" data-slide="{{ slide }}">
+  <aside class="reader-side"><a class="back" href="{{ overview_url }}#syllabus">&larr; Course syllabus</a>
+    <details class="chapter-menu" open><summary><span class="eyebrow">Act {{ '%02d'|format(act.number) }}</span> {{ act.short }}</summary>
+      <nav aria-label="Lessons in this act">{% for lesson in act.lessons %}<a {% if slide == lesson.number %}aria-current="page"{% endif %} href="{{ lesson.url|url }}"><span>{{ '%02d'|format(lesson.number) }}</span>{{ lesson.title|e }}</a>{% endfor %}</nav>
+    </details>
+  </aside>
+  <article class="reader">
+    <header class="lesson-heading">
+      <div class="section-kicker">{{ icon(act.icon, 20) }} Act {{ '%02d'|format(act.number) }} / {{ act.short }}</div>
+      <h1>{{ page.title|e }}</h1>
+      {% if page.meta.lead %}<p>{{ page.meta.lead|e }}</p>{% endif %}
+      <div class="lesson-position"><span class="eyebrow">Lesson {{ '%02d'|format(slide) }} / 36</span><progress aria-label="Lesson position in the course" value="{{ slide }}" max="36">{{ slide }} / 36</progress></div>
+    </header>
+    <div class="prose">
+      {% if page.meta.board %}{% include "project.html" %}{% endif %}
+      {% if slide == 10 %}{% set parts = page.content.split('<div class="calculator-slot"></div>') %}{{ parts[0] }}{% include "calculator.html" %}{{ parts[1] }}
+      {% else %}{{ page.content }}{% endif %}
+    </div>
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      {% if slide > 1 %}<a class="text-link" href="{{ ('lessons/%02d/'|format(slide-1))|url }}">&larr; Previous lesson</a>{% endif %}
+      {% if slide < 36 %}<a class="button solid" href="{{ ('lessons/%02d/'|format(slide+1))|url }}">Next lesson {{ icon('arrow', 16) }}</a>
+      {% else %}<a class="button solid" href="{{ 'practice/'|url }}">Enter practice lab {{ icon('arrow', 16) }}</a>{% endif %}
+    </nav>
+  </article>
+</div>

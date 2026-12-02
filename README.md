@@ -21,7 +21,7 @@ Open the local address printed by MkDocs. Edit `docs/course-context.md` to chang
 python -m mkdocs build --strict
 ```
 
-The generated `site/` directory is the static Pages artifact for `/GH700-ExamPrep/`. It requires no application server, credentials or runtime API. The repository uses the GitHub Actions publishing source; a Pages deployment workflow must upload `site/` and deploy that artifact before the site is live.
+The generated `site/` directory is the static Pages artifact for `/GH700-ExamPrep/`. It requires no application server, credentials or runtime API. Each push to `main` runs `.github/workflows/pages.yml`, which tests and builds the site, then deploys it to https://codess-aus.github.io/GH700-ExamPrep/. You can also run the workflow manually from the Actions tab.
 
 Run `python -m unittest discover -s tests` to check lesson continuity and internal links under the Pages project path.
 

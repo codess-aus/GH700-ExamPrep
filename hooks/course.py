@@ -20,6 +20,33 @@ ACT_CARDS = [
     ("Exam readiness", "Bring the process together and rehearse the distinctions that matter.", "flag"),
 ]
 
+STORY_SCENES = [
+    dict(label="The seed", heading="Make room for what matters.", seconds=21,
+         script="It's Monday morning. Alex has forty-seven open work items and a report to deliver. "
+                "Somewhere in that tangle is a better way to work. Like a seed, it starts small: "
+                "one clear question, and room for a person to decide what matters."),
+    dict(label="The trail map", heading="Find the shape of the work.", seconds=18,
+         script="First, find the trail. Issues capture the work; project views bring it into focus. "
+                "One shared picture gives Alex a starting point, without pretending that a different "
+                "view is a different truth."),
+    dict(label="The roots", heading="Give an idea room to grow.", seconds=19,
+         script="Now give the idea roots. An agent needs context, useful tools, and a clear definition "
+                "of done. Delegation is not disappearing from the work. It is giving a capable "
+                "collaborator a better place to begin."),
+    dict(label="The pathway", heading="Make a good path repeatable.", seconds=19,
+         script="A path appears when good steps can be repeated. Choose a trigger, gather the evidence, "
+                "draft the report, and build in checks. Some steps need judgement; others are better "
+                "left to predictable rules."),
+    dict(label="The canopy", heading="Let trust take shape.", seconds=20,
+         script="Under the canopy, trust has structure. People set boundaries, review consequential "
+                "decisions, and check the evidence. A finished run is not the same thing as a good "
+                "answer. Alex remains accountable for what goes out."),
+    dict(label="The clearing", heading="Bring better work into the light.", seconds=21,
+         script="Back in the clearing, the seed has become a practice: start with a human need, give "
+                "the work shape, and keep people in the loop. Now take the next step. Explore the "
+                "lessons, then put your judgement to work."),
+]
+
 # Zero-based answer, coaching feedback and a relevant lesson for each source question.
 ANSWERS = [
     (1, "Project views present the same items in different ways without duplicating them.", 6),
@@ -73,7 +100,7 @@ def on_files(files, config):
         short, summary, icon = ACT_CARDS[number - 1]
         weight = re.search(r"Exam weighting: ([\d–]+%)", act_body.splitlines()[0])
         act = dict(number=number, title=title, minutes=end - start, short=short, summary=summary, icon=icon,
-                   weight=weight[1] if weight else None, lessons=[])
+                   weight=weight[1] if weight else None, scene=STORY_SCENES[number - 1], lessons=[])
         for slide, label, body in sections(SLIDE_HEAD, act_body):
             path = f"lessons/{slide:02}/"
             act["lessons"].append(dict(number=slide, title=label, url=path))

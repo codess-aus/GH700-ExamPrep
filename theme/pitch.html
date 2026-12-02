@@ -1,0 +1,62 @@
+<dialog id="pitch" class="pitch" aria-labelledby="pitch-title" aria-describedby="pitch-transcript">
+  <div class="pitch-stage" data-scene="1">
+    <div class="pitch-art">{{ woodland("pitch") }}</div>
+    <div class="pitch-top"><span>Northstar field notes <b>/</b> The short story</span><button id="pitch-close" type="button" aria-label="Close the story">Close <span aria-hidden="true">&times;</span></button></div>
+    <div class="pitch-copy">
+      <p class="pitch-kicker" id="pitch-kicker">01 / The seed</p>
+      <h2 id="pitch-title">Make room for what matters.</h2>
+      <p class="pitch-transcript" id="pitch-transcript"></p>
+      <a class="pitch-act-link" id="pitch-act-link" href="#act-1">Explore this act {{ icon("arrow", 16) }}</a>
+    </div>
+    <svg class="pitch-growth" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+      <circle cx="150" cy="150" r="120" stroke="#e9f1cc" opacity=".25"/>
+      <g class="pitch-detail detail-map" stroke="#eef3cf" stroke-width="1.5" stroke-linecap="round">
+        <path d="M56 206Q93 187 101 151T157 111Q190 110 221 76" stroke-dasharray="3 7"/>
+        <circle cx="56" cy="206" r="5"/><circle cx="101" cy="151" r="5"/><circle cx="157" cy="111" r="5"/><circle cx="221" cy="76" r="5"/>
+        <path d="M50 107q15-9 29-8m151 89q13-8 22-6" opacity=".5"/>
+      </g>
+      <g class="pitch-detail detail-roots" stroke="#eef3cf" stroke-width="1.5" stroke-linecap="round">
+        <path d="M150 255q-12 13-27 21m27-21q10 13 27 21m-32-14q-1 12-8 20m20-20q1 11 8 20"/>
+        <path d="M92 237q-16-3-24 2m144-2q14-3 23 2" opacity=".55"/>
+      </g>
+      <g class="pitch-detail detail-route" stroke="#eef3cf" stroke-width="1.5" stroke-linecap="round">
+        <path d="M37 200q43-56 83-35t65-3q28-27 79-47M41 220q42-42 79-26t65-4q34-30 75-37" opacity=".75"/>
+        <circle cx="40" cy="200" r="4"/><circle cx="120" cy="165" r="4"/><circle cx="185" cy="162" r="4"/><circle cx="264" cy="115" r="4"/>
+      </g>
+      <g class="pitch-detail detail-canopy" stroke="#eef3cf" stroke-width="1.5" stroke-linecap="round">
+        <path d="M58 144Q70 63 150 55q80 8 92 89M72 144Q83 77 150 70q67 7 78 74" opacity=".75"/>
+        <path d="M82 89q-20-4-20-23 19 0 23 19m128 4q20-4 20-23-19 0-23 19" fill="#d9eab9"/>
+      </g>
+      <path class="pitch-growth-stem" d="M150 255V160Q150 128 147 91" stroke="#edf4d4" stroke-width="2.5" stroke-linecap="round"/>
+      <path class="pitch-growth-branch branch-one" d="M150 207Q111 203 89 173M150 178Q188 170 211 137M149 147Q124 127 120 103" stroke="#edf4d4" stroke-width="2.5" stroke-linecap="round"/>
+      <g class="pitch-growth-leaves" fill="#d9eab9" stroke="#f4f7dc" stroke-width="1.5">
+        <path d="M89 173q-32-3-33-34 30-2 37 29ZM211 137q5-31 36-33 1 29-31 39ZM120 103q-17-23 2-45 19 23 0 46ZM150 225q-24 0-34-22 23-8 35 17Z"/>
+      </g>
+      <circle cx="150" cy="255" r="5" fill="#f3f5d4"/>
+    </svg>
+  </div>
+  <div class="pitch-controls">
+    <div class="pitch-progress"><span id="pitch-position">Act 01 / 06</span><progress id="pitch-progress" aria-label="Position in the six-act story" value="1" max="6">1 / 6</progress><span>THE FIELD NOTES</span></div>
+    <div class="pitch-actions">
+      <div class="pitch-transport">
+        <button id="pitch-prev" type="button" aria-label="Previous act">&larr; <span>Previous</span></button>
+        <button id="pitch-play" class="pitch-play" type="button">Pause</button>
+        <button id="pitch-next" type="button" aria-label="Next act"><span>Next</span> &rarr;</button>
+      </div>
+      <div class="pitch-toggles">
+        <button id="pitch-transcript-toggle" type="button" aria-expanded="true" aria-controls="pitch-transcript">Hide transcript</button>
+        <button id="pitch-sound" type="button" aria-pressed="false">Sound off</button>
+        <button id="pitch-motion" type="button" aria-pressed="true">Motion on</button>
+        <button id="pitch-narration" type="button" aria-pressed="false">Narration off</button>
+      </div>
+    </div>
+    <details class="voice-settings">
+      <summary>Voice options</summary>
+      <p id="voice-support">Narration uses voices installed on your device. The transcript is available without audio.</p>
+      <div class="voice-controls"><label for="pitch-voice">Narrator voice</label><select id="pitch-voice"></select><button id="voice-preview" type="button">Preview voice</button></div>
+    </details>
+    <p class="pitch-keyboard">Use the arrow keys to change acts and Escape to close.</p>
+    <p id="pitch-announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p id="pitch-status" role="status" aria-live="polite"></p>
+  </div>
+</dialog>

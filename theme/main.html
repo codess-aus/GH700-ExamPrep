@@ -9,8 +9,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ config.site_description|e }}">
-  <title>{{ page.title|e }} · Northstar Academy</title>
-  <link rel="icon" href="{{ 'assets/northstar.svg'|url }}" type="image/svg+xml">
+  <meta name="author" content="{{ config.site_author|e }}">
+  <title>{{ page.title|e }} · {{ config.site_name|e }}</title>
+  <link rel="icon" href="{{ 'assets/course-mark.svg'|url }}" type="image/svg+xml">
   <link rel="canonical" href="{{ page.canonical_url|e }}">
   <link rel="stylesheet" href="{{ 'assets/course.css'|url }}">
   <script defer src="{{ 'assets/course.js'|url }}"></script>
@@ -20,9 +21,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="shell mast-inner">
-    <a class="brand" href="{{ overview_url }}" aria-label="Northstar Academy home">
+    <a class="brand" href="{{ overview_url }}" aria-label="{{ config.site_name|e }} home">
       <span class="brand-mark">{{ icon("spark", 26) }}</span>
-      <span>Northstar<span class="brand-sub">Academy</span></span>
+      <span>GH-700<span class="brand-sub">Michelle &amp; Coda</span></span>
     </a>
     <nav class="primary-nav" aria-label="Main navigation">
       {% for key, label, link in [('overview','Course overview','.'),('practice','Practice lab','practice/'),('guide','Field guide','guide/')] %}
@@ -42,7 +43,7 @@
   {% elif kind == 'practice' %}{% include 'practice.html' %}
   {% else %}{% include 'guide.html' %}{% endif %}
 </main>
-<footer class="shell footer"><span>{{ icon("spark", 16) }} Northstar Academy</span><span>GH-700 &nbsp; / &nbsp; Independent exam preparation</span></footer>
+<footer class="shell footer"><span>{{ icon("spark", 16) }} Taught by {{ config.site_author|e }}</span><span>GH-700 &nbsp; / &nbsp; Independent exam preparation</span></footer>
 <p id="notice" role="status"></p>
 </body>
 </html>

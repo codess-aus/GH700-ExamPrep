@@ -3,7 +3,7 @@
 const $ = (selector) => document.querySelector(selector);
 const notice = $("#notice");
 // Scope preferences to this course even when several Pages sites share an origin.
-const prefix = "northstar.gh700.";
+const prefix = "michelle-coda.gh700.";
 const memory = new Map();
 let storageAvailable = true;
 function setting(key, value) {

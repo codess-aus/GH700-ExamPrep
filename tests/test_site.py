@@ -62,3 +62,23 @@ class CourseSiteTest(unittest.TestCase):
         agent = (self.site / "lessons/19/index.html").read_text(encoding="utf-8")
         self.assertIn("\n# Role\n", agent)
         self.assertNotIn("<h1 id=\"role\"", agent)
+
+    def test_personal_instructors_replace_academy_branding(self):
+        for path in self.site.rglob("*"):
+            if path.suffix not in {".html", ".js", ".css", ".svg", ".xml"}:
+                continue
+            content = path.read_text(encoding="utf-8")
+            with self.subTest(path=path.relative_to(self.site)):
+                self.assertNotRegex(content.lower(), r"northstar|academy")
+                if path.suffix == ".html":
+                    self.assertIn("Taught by Michelle and Coda", content)
+                    self.assertIn('content="Michelle and Coda"', content)
+
+        overview = (self.site / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Your instructors", overview)
+        self.assertIn("your human instructor", overview)
+        self.assertIn("my canine co-instructor", overview)
+        self.assertIn("our fictional programme manager", overview)
+        opening = (self.site / "lessons/01/index.html").read_text(encoding="utf-8")
+        self.assertIn("Welcome! I'm Michelle", opening)
+        self.assertIn("Coda, my canine co-instructor", opening)

@@ -12,7 +12,7 @@ SLIDE_HEAD = re.compile(r"^## \*\*Slide (\d+) — (.+?)\*\*$", re.M)
 APPENDIX_HEAD = re.compile(r"^# \*\*(\d+)\. (.+?)\*\*$", re.M)
 
 ACT_CARDS = [
-    ("Foundations", "Meet Alex at Northstar and find the work hiding inside a weekly report.", "spark"),
+    ("Foundations", "Meet Alex, our fictional programme manager, and find the work hiding inside a weekly report.", "spark"),
     ("The workspace", "Turn scattered requests into issues, project views and reviewable decisions.", "layers"),
     ("Delegation", "Give Copilot the context, tools and definition of done that good work needs.", "signal"),
     ("Workflow design", "Build a repeatable reporting process with triggers, limits and quality checks.", "workflow"),

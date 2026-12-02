@@ -1,6 +1,7 @@
-site_name: Northstar Academy | GH-700
+site_name: GH-700 with Michelle and Coda
+site_author: Michelle and Coda
 site_url: https://codess-aus.github.io/GH700-ExamPrep/
-site_description: Explore agentic AI for business in a 90-minute, scenario-led GH-700 masterclass.
+site_description: Join Michelle and Coda for a practical, 90-minute GH-700 masterclass on turning everyday busywork into governed AI workflows.
 theme:
   name: null
   custom_dir: theme

@@ -1,6 +1,8 @@
 # From Busywork to Business Value
 
-An interactive GH-700 masterclass for business professionals. Follow Alex at Northstar through six acts and 36 lessons, change the assumptions in a business-value calculator, then practise with 12 scenario questions. The field guide collects the exam objectives, reading list and instructor checklist.
+An interactive GH-700 masterclass for business professionals, taught by **Michelle and Coda**. Join Michelle, your human instructor, and Coda, her canine co-instructor, for six acts and 36 lessons on turning everyday busywork into governed AI workflows.
+
+Work through Alex's Monday reporting problem as a fictional teaching scenario, change the assumptions in a business-value calculator, then practise with 12 scenario questions. Bring a process from your own team to connect the lessons to your work. The field guide collects the exam objectives, reading list and instructor checklist.
 
 ## Run locally
 

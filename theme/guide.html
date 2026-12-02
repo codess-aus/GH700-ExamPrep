@@ -1,0 +1,9 @@
+<div class="page-intro"><div class="section-kicker"><span></span> Reference / GH-700</div><h1>Field guide<span>.</span></h1>
+  <p>Your companion for exam revision, further reading and running the masterclass.</p></div>
+<div class="guide-layout"><nav class="guide-nav" aria-label="Field guide sections"><div class="eyebrow">In this guide</div>
+  {% for key,label in [('skills-coverage','Skills coverage'),('further-reading','Further reading'),('exam-distinctions','Exam distinctions'),('soundbite-cheat-sheet','Soundbite cheat sheet'),('instructor-delivery-plan','Delivery plan'),('readiness','Demo checklist')] %}<a href="#{{ key }}">{{ label }}</a>{% endfor %}
+</nav><article class="prose guide-copy">{{ page.content }}
+  <h2 id="readiness">Demo readiness checklist</h2><p>Use fictional data and rehearse in your actual teaching environment. Features and permissions vary by organisation.</p>
+  <div id="checklist">{% for item in config.extra.checklist %}<label><input type="checkbox">{{ item|e }}</label>{% endfor %}
+    <p id="check-count" role="status"></p><button hidden id="check-reset" class="secondary" type="button">Reset checklist</button>
+  </div></article></div>

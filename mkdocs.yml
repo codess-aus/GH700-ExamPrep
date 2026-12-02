@@ -1,0 +1,20 @@
+site_name: Northstar Academy | GH-700
+site_url: https://codess-aus.github.io/GH700-ExamPrep/
+site_description: Explore agentic AI for business in a 90-minute, scenario-led GH-700 masterclass.
+theme:
+  name: null
+  custom_dir: theme
+  locale: en
+plugins: []
+hooks:
+  - hooks/course.py
+watch:
+  - hooks
+exclude_docs: |
+  /course-context.md
+  /assets/readme.md
+markdown_extensions:
+  - fenced_code
+  - tables
+  - md_in_html
+  - toc

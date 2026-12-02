@@ -1,0 +1,40 @@
+<svg viewBox="0 0 540 330" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="glass" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f8b989"/><stop offset=".46" stop-color="#ad705d"/><stop offset="1" stop-color="#473849"/></linearGradient>
+    <linearGradient id="mintGlass" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#8ef0c9"/><stop offset=".45" stop-color="#477d75"/><stop offset="1" stop-color="#203b41"/></linearGradient>
+    <linearGradient id="lilacGlass" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#c5b2fb"/><stop offset=".55" stop-color="#73648b"/><stop offset="1" stop-color="#323749"/></linearGradient>
+    <linearGradient id="chip" x1="0" x2="1" y2="1"><stop stop-color="#ffdfae"/><stop offset=".55" stop-color="#ffab70"/><stop offset="1" stop-color="#e78053"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#f5a271" stop-opacity=".27"/><stop offset="1" stop-color="#ef986b" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#fff" opacity=".28"/></pattern>
+    <g id="wafer"><path d="m-116 0 109-52q7-3 14 0L116 0v7L8 60q-8 3-16 0L-116 7Z" fill="#192528" stroke="currentColor"/><path d="m-116 0 108-52q8-4 16 0L116 0 8 53q-8 4-16 0Z" fill="var(--glass)" stroke="currentColor" stroke-width="1.5"/><path d="m-106 0 106-50L106 0 0 50Z" stroke="currentColor" opacity=".55"/></g>
+  </defs>
+  <ellipse cx="273" cy="146" rx="235" ry="152" fill="url(#halo)"/>
+  <!-- The traces converge on the final, human-reviewed report. -->
+  <g transform="matrix(.98 .46 -.98 .46 270 226)" stroke="#82b3a5" stroke-width=".75">
+    {% for pos in range(-160, 170, 20) %}<path d="M{{ pos }} -150V150M-150 {{ pos }}H150" opacity=".15"/>{% endfor %}
+    <g stroke-width="1.8" opacity=".8"><path d="M-94 -24h-42l-16 16h-45M-86 10h-56l-26 26h-42M-85 28h-40l-27 27v25h-48M74 24h52l22-22h50M38 68v48l14 14v19M-18 83v37l-22 22v18"/><path d="M-56 -73v-28l-32-32v-24M62 -67v-37l32-32v-27"/></g>
+    <g fill="#b0fbd5">{% for x,y in [(-197,-8),(-210,36),(-200,80),(198,2),(52,149),(-40,160),(-88,-157),(94,-163)] %}<circle cx="{{ x }}" cy="{{ y }}" r="3.1"/>{% endfor %}</g>
+  </g>
+  <g stroke="#c9ccbb" stroke-dasharray="2 6" opacity=".55"><path d="M153 99v125M387 99v125M270 151v127M270 49v128"/></g>
+  <g transform="translate(270 217)" style="color:#9be0c9;--glass:url(#mintGlass)">
+    <use href="#wafer"/><g transform="matrix(.82 .39 -.82 .39 0 0)" stroke="#baf5dd" stroke-width="2">{% for n in range(-48,56,12) %}<path d="M{{ n }} -56v16l12 12M{{ n }} 56V40l-12-12" opacity=".7"/>{% endfor %}<rect x="-24" y="-24" width="48" height="48" rx="3"/></g>
+  </g>
+  <g class="middle-wafer"><g transform="translate(270 163)" style="color:#c6b7ed;--glass:url(#lilacGlass)">
+    <use href="#wafer"/><g transform="matrix(.82 .39 -.82 .39 0 0)" stroke="#cbbce5" stroke-width="1.6"><rect x="-58" y="-54" width="116" height="108" rx="7"/><path d="M-48-36h53m-53 10h78m-78 12h42m-42 12h85m-85 12h54m-54 12h78"/><rect x="17" y="13" width="26" height="28" fill="url(#dots)"/></g>
+  </g></g>
+  <g class="top-wafer"><g transform="translate(270 103)" style="color:#ffcca5;--glass:url(#glass)">
+    <use href="#wafer"/><g transform="matrix(.82 .39 -.82 .39 0 0)" stroke="#ffcea0" stroke-width="1.3">
+      <rect x="-58" y="-56" width="116" height="112" rx="8" fill="url(#dots)"/>
+      {% for p in range(-33,34,8) %}<path d="M{{ p }} -51v11m0 80v11M-51 {{ p }}h11m80 0h11"/>{% endfor %}
+      <rect x="-39" y="-38" width="78" height="76" rx="8" fill="#755343"/>
+      <rect x="-38" y="-43" width="76" height="76" rx="8" fill="url(#chip)"/>
+      <path d="m0-31 6 19 18 5-18 5-6 19-6-19-18-5 18-5Z" fill="#694136" stroke="none"/>
+    </g>
+  </g></g>
+  <g class="technical" font-family="ui-monospace,monospace" font-size="9" letter-spacing="1.5">
+    <path d="M344 86h35l26-25h53" stroke="#e1ae87" opacity=".8"/><circle cx="344" cy="86" r="2" fill="#ffb881"/><text x="403" y="54" fill="#ffd7ae">03 / REVIEW</text>
+    <path d="M193 158h-42l-19-20H68" stroke="#c4b8db" opacity=".7"/><circle cx="193" cy="158" r="2" fill="#ddc8fc"/><text x="68" y="129" fill="#d9cbe8">02 / DRAFT</text>
+    <path d="M359 234h38l16 16h48" stroke="#92c8b3" opacity=".8"/><circle cx="359" cy="234" r="2" fill="#a8e7c9"/><text x="409" y="267" fill="#b0dfcb">01 / INPUT</text>
+  </g>
+  <g stroke="#b0bbaf" opacity=".45"><path d="M44 50h10m-5-5v10M478 296h10m-5-5v10M462 25h8m-4-4v8M67 264h7m-3.5-3.5v7"/></g>
+</svg>

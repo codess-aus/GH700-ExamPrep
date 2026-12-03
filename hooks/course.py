@@ -20,6 +20,47 @@ ACT_CARDS = [
     ("Exam readiness", "Bring the process together and rehearse the distinctions that matter.", "flag"),
 ]
 
+# The overview and directed trailer share one story, independent of slide timing.
+STORY = [
+    dict(title="Find the work", emphasis="beneath the work.", motif="tangle",
+         line="Monday, 9 am. A report is due. Your best thinking is still buried in the busywork.",
+         script="It's Monday. Before the decisions, before the conversations that matter, there is the report. "
+         "Forty-seven open work items. Twelve projects. One person pulling the threads together. "
+         "I'm Michelle, and with my canine co-instructor Coda, I want to ask a different question. "
+         "What if we changed the work, instead of just working faster?"),
+    dict(title="Give the work", emphasis="somewhere to grow.", motif="roots",
+         line="Issues, projects and versioned policies turn scattered information into shared context.",
+         script="A forest doesn't grow from disconnected leaves. It grows from roots. "
+         "For our fictional programme manager Alex, those roots are issues, project views and versioned policies. "
+         "One place to find the evidence. One history of what changed. "
+         "Before we ask an agent to act, we give people and agents a shared source of truth."),
+    dict(title="Don't just prompt.", emphasis="Teach the agent.", motif="branch",
+         line="A clear goal. The right context. Tools with boundaries. A definition of done.",
+         script="Now we can delegate, but delegation isn't a wish. "
+         "Give the agent a clear goal, the reporting policy, the tools it actually needs, and a definition of done. "
+         "Watch the difference between asking for a report and teaching a repeatable procedure. "
+         "The prompt explains the task. Permissions enforce the boundary. Those are not the same thing."),
+    dict(title="From one good answer", emphasis="to a living workflow.", motif="path",
+         line="Gather. Reason. Check. Ask for approval. Repeat with care, not blind faith.",
+         script="One useful answer is a beginning, not a business process. "
+         "Connect the steps: gather the evidence, identify the risks, draft the report and ask for review. "
+         "Choose a trigger. Limit the permissions. Decide what happens when something fails. "
+         "Like a path through the trees, a workflow makes the route repeatable without pretending every journey is identical."),
+    dict(title="Delegate the work.", emphasis="Keep the accountability.", motif="shelter",
+         line="Agents propose. People verify the evidence and approve consequential actions.",
+         script="This is where we pause. A green check does not tell us whether the report is true. "
+         "Someone must inspect the evidence, challenge the judgement and own the decision to publish. "
+         "Build that responsibility into the system, not just into the instructions. "
+         "Delegate the work. Never delegate the accountability."),
+    dict(title="Make room", emphasis="for better work.", motif="canopy",
+         line="Not more AI for its own sake. More time for the work that needs you.",
+         script="Back to Monday morning. The report still matters. The judgement still belongs to Alex. "
+         "But the gathering, the chasing and the copying no longer have to consume the morning. "
+         "That is the possibility we're here to explore. "
+         "Join me and Coda for six acts, thirty-six lessons, and a more thoughtful way to work. "
+         "Bring one process you'd like to change. Let's grow something useful."),
+]
+
 # Zero-based answer, coaching feedback and a relevant lesson for each source question.
 ANSWERS = [
     (1, "Project views present the same items in different ways without duplicating them.", 6),
@@ -73,6 +114,7 @@ def on_files(files, config):
         short, summary, icon = ACT_CARDS[number - 1]
         weight = re.search(r"Exam weighting: ([\d–]+%)", act_body.splitlines()[0])
         act = dict(number=number, title=title, minutes=end - start, short=short, summary=summary, icon=icon,
+                   scene=STORY[number - 1],
                    weight=weight[1] if weight else None, lessons=[])
         for slide, label, body in sections(SLIDE_HEAD, act_body):
             path = f"lessons/{slide:02}/"

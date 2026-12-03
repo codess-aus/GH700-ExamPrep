@@ -18,13 +18,22 @@ class References(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.ids = set()
+        self.duplicate_ids = set()
         self.links = []
+        self.scenes = []
+        self.pitch_entries = []
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if "id" in attrs:
+            if attrs["id"] in self.ids:
+                self.duplicate_ids.add(attrs["id"])
             self.ids.add(attrs["id"])
+        if "data-scene" in attrs:
+            self.scenes.append(attrs["data-scene"])
+        if "data-pitch-start" in attrs:
+            self.pitch_entries.append(attrs["data-pitch-start"])
         if tag in {"a", "link", "use", "script"}:
             self.links.append(attrs.get("href") or attrs["src"])
 
@@ -82,3 +91,24 @@ class CourseSiteTest(unittest.TestCase):
         opening = (self.site / "lessons/01/index.html").read_text(encoding="utf-8")
         self.assertIn("Welcome! I'm Michelle", opening)
         self.assertIn("Coda, my canine co-instructor", opening)
+
+    def test_story_and_trailer_share_all_six_acts(self):
+        overview = References(self.site / "index.html")
+        self.assertEqual(overview.scenes, [str(i) for i in range(6)])
+        self.assertEqual(overview.pitch_entries, ["0"] + [str(i) for i in range(6)])
+        self.assertFalse(overview.duplicate_ids)
+        for i in range(1, 7):
+            self.assertIn(f"scene-title-{i}", overview.ids)
+            self.assertIn(f"act-{i}", overview.ids)
+        self.assertTrue({
+            "story-player", "pitch-title", "pitch-play", "pitch-prev", "pitch-next",
+            "pitch-close", "pitch-progress", "pitch-transcript", "pitch-voice",
+            "pitch-narrate", "motion", "forest-sound",
+        } <= overview.ids)
+
+    def test_cinematic_assets_do_not_load_in_the_lesson_reader(self):
+        overview = (self.site / "index.html").read_text(encoding="utf-8")
+        lesson = (self.site / "lessons/01/index.html").read_text(encoding="utf-8")
+        for asset in ["cinema.js", "cinema.css"]:
+            self.assertIn(asset, overview)
+            self.assertNotIn(asset, lesson)

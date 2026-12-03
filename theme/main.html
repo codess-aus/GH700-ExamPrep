@@ -15,8 +15,13 @@
   <link rel="canonical" href="{{ page.canonical_url|e }}">
   <link rel="stylesheet" href="{{ 'assets/course.css'|url }}">
   <script defer src="{{ 'assets/course.js'|url }}"></script>
+  {% if kind == 'overview' %}
+  <meta name="theme-color" content="#091c1a">
+  <link rel="stylesheet" href="{{ 'assets/cinema.css'|url }}">
+  <script defer src="{{ 'assets/cinema.js'|url }}"></script>
+  {% endif %}
 </head>
-<body>
+<body class="page-{{ kind }}">
 {{ symbols() }}
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
@@ -36,8 +41,10 @@
     </div>
   </div>
 </header>
-<main id="main" class="shell" tabindex="-1">
+<main id="main" class="{% if kind != 'overview' %}shell{% endif %}" tabindex="-1">
+  {% if kind != 'overview' %}
   <div class="crumb"><span>{{ icon("layers", 15) }} Learning hub</span><span aria-hidden="true">/</span><span>{{ {'overview':'Course overview','practice':'Practice lab','guide':'Field guide','lesson':'Lesson reader'}[kind] }}</span></div>
+  {% endif %}
   {% if kind == 'overview' %}{% include 'overview.html' %}
   {% elif kind == 'lesson' %}{% include 'lesson.html' %}
   {% elif kind == 'practice' %}{% include 'practice.html' %}

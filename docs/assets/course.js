@@ -42,51 +42,130 @@ $(".preferences").hidden = false;
 const sound = $("#audio");
 const AudioEngine = window.AudioContext || window.webkitAudioContext;
 let audio;
-let soundOn = Boolean(AudioEngine) && setting("sound") === "on";
+let soundGeneration = 0;
+let cueGeneration = 0;
+let suspendTimer;
+let suspension;
+const cues = new Set();
+let soundOn = !document.body.classList.contains("page-overview") && Boolean(AudioEngine) && setting("sound") === "on";
 function renderSound() {
   sound.setAttribute("aria-pressed", String(soundOn));
   sound.querySelector("use").setAttribute("href", soundOn ? "#i-audio" : "#i-muted");
-  sound.title = soundOn ? "Mute sound cues" : "Enable sound cues";
+  sound.setAttribute("aria-label", soundOn ? "Mute soundscape" : "Enable soundscape");
+  sound.title = sound.getAttribute("aria-label");
 }
-async function chime(high = false) {
-  if (!soundOn) return;
+function audioError(error) {
+  soundOn = false;
+  setting("sound", "off");
+  stopSound();
+  const failed = audio;
+  audio = null;
+  cues.clear();
+  if (failed && failed.state !== "closed") failed.close().catch((closeError) => console.error("Could not close the soundscape:", closeError));
+  renderSound();
+  notice.textContent = `Audio unavailable (${error.name || "playback error"}). Check your device settings or continue without sound.`;
+}
+async function audioContext() {
+  if (!soundOn || !AudioEngine) return null;
   try {
-    // Audio is created only inside a user gesture, never on page load.
-    audio ??= new AudioEngine();
+    if (suspension) await suspension;
+    if (!soundOn) return null;
+    if (!audio || audio.state === "closed") audio = new AudioEngine();
     if (audio.state !== "running") await audio.resume();
-    if (!soundOn) return;
-    const now = audio.currentTime;
-    const oscillator = audio.createOscillator();
-    const envelope = audio.createGain();
-    oscillator.frequency.setValueAtTime(high ? 659 : 440, now);
-    oscillator.frequency.exponentialRampToValueAtTime(high ? 880 : 554, now + 0.13);
-    envelope.gain.setValueAtTime(0.001, now);
-    envelope.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
-    envelope.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
-    oscillator.connect(envelope).connect(audio.destination);
-    oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
-    oscillator.start(now);
-    oscillator.stop(now + 0.2);
+    if (audio.state !== "running") throw new Error("Audio context did not start");
+    return soundOn ? audio : null;
   } catch (error) {
-    soundOn = false;
-    setting("sound", "off");
-    renderSound();
-    notice.textContent = `Audio unavailable (${error.name}). You can continue without sound.`;
+    audioError(error);
+    return null;
   }
+}
+function suspendWhenIdle() {
+  const generation = soundGeneration;
+  clearTimeout(suspendTimer);
+  suspendTimer = setTimeout(() => {
+    if (generation === soundGeneration && cues.size === 0 && audio && audio.state === "running") {
+      const operation = audio.suspend().catch(audioError);
+      suspension = operation;
+      operation.finally(() => { if (suspension === operation) suspension = null; });
+    }
+  }, 500);
+}
+function clearCues() {
+  cueGeneration++;
+  if (!audio) return;
+  const now = audio.currentTime;
+  cues.forEach(({ oscillator, envelope }) => {
+    envelope.gain.cancelScheduledValues(now);
+    envelope.gain.setTargetAtTime(0.0001, now, .025);
+    oscillator.stop(now + .15);
+  });
+}
+function stopSound() {
+  soundGeneration++;
+  clearCues();
+  if (!audio) return;
+  suspendWhenIdle();
+}
+async function forestCue(scene = 0, finale = false) {
+  const generation = soundGeneration;
+  const cueVersion = cueGeneration;
+  clearTimeout(suspendTimer);
+  const context = await audioContext();
+  if (!context || generation !== soundGeneration || cueVersion !== cueGeneration) return;
+  try {
+    const notes = finale ? [261.63, 329.63, 392] : [[261.63, 293.66, 329.63, 392, 349.23, 392][scene % 6]];
+    notes.forEach((frequency, index) => {
+      const start = context.currentTime + index * .14;
+      const oscillator = context.createOscillator();
+      const envelope = context.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, start);
+      envelope.gain.setValueAtTime(.0001, start);
+      envelope.gain.exponentialRampToValueAtTime(.025, start + .035);
+      envelope.gain.exponentialRampToValueAtTime(.0001, start + 1);
+      oscillator.connect(envelope).connect(context.destination);
+      const cue = { oscillator, envelope };
+      oscillator.onended = () => {
+        cues.delete(cue);
+        oscillator.disconnect();
+        envelope.disconnect();
+        if (cues.size === 0) suspendWhenIdle();
+      };
+      oscillator.start(start);
+      cues.add(cue);
+      oscillator.stop(start + 1.05);
+    });
+  } catch (error) {
+    audioError(error);
+  }
+}
+function chime(high = false) {
+  return forestCue(high ? 5 : 0);
 }
 sound.addEventListener("click", () => {
   if (!AudioEngine) {
-    notice.textContent = "This browser does not support sound cues. All course content is available without audio.";
+    notice.textContent = "This browser does not support the soundscape. All course content is available without audio.";
     return;
   }
   soundOn = !soundOn;
   setting("sound", soundOn ? "on" : "off");
+  if (soundOn && notice.textContent.startsWith("Audio unavailable")) notice.textContent = "";
+  clearTimeout(suspendTimer);
+  if (!soundOn) stopSound();
   renderSound();
-  chime();
+  if (soundOn) chime();
 });
 renderSound();
 document.querySelectorAll("details > summary").forEach((summary) => {
   summary.addEventListener("click", () => chime());
+});
+window.addEventListener("pagehide", () => {
+  stopSound();
+  clearTimeout(suspendTimer);
+  const closing = audio;
+  audio = null;
+  cues.clear();
+  if (closing && closing.state !== "closed") closing.close().catch((error) => console.error("Could not close the soundscape:", error));
 });
 
 const reader = $(".reader-layout");

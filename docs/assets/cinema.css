@@ -3,6 +3,7 @@
   --paper: #091c1a; --panel: #112a25; --ink: #f3f0dd; --muted: #b6c3ad;
   --line: #81947c40; --wash: #18382e; --accent: #e5c28a; --action: #e4c28a;
   --on-action: #11251e; --focus: #ffe3a3;
+  --display: Georgia, "Times New Roman", serif;
   color-scheme: dark; background: var(--paper); overflow-x: clip;
 }
 .page-overview .shell { width: min(1280px, calc(100% - clamp(3rem, 11vw, 12rem))); }
@@ -114,7 +115,7 @@
 .page-overview .act-title .eyebrow { color: #bcbd97; font-size: .54rem; }
 .page-overview .act-title strong { font-size: 1.03rem; font-weight: 500; }
 .page-overview .act-content { margin: 0 1.2rem 1.6rem 4rem; }
-.page-overview .field-card { background: #d9c69e; border: 0; border-radius: 2px; padding: 2rem; }
+.page-overview .field-card { color: #273b2a; --focus: #315d31; background: #d9c69e; border: 0; border-radius: 2px; padding: 2rem; }
 .page-overview .field-card .cinema-kicker { color: #455538; }
 .page-overview .field-card h3 { margin-top: 1.5rem; }
 .page-overview .field-card p { color: #354431; }

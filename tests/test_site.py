@@ -38,6 +38,36 @@ class References(HTMLParser):
             self.links.append(attrs.get("href") or attrs["src"])
 
 
+class StoryScenes(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.scenes = []
+        self.starts = set()
+        self.visible_starts = []
+        self.reading_script = False
+        self.feed(path.read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "section" and "data-scene" in attrs:
+            self.scenes.append({"attrs": attrs, "script": "", "script_hidden": False})
+        if tag == "p" and "scene-script" in attrs.get("class", "").split():
+            self.reading_script = True
+            self.scenes[-1]["script_hidden"] = "hidden" in attrs
+        if tag == "button" and "data-pitch-start" in attrs:
+            self.starts.add(int(attrs["data-pitch-start"]))
+            if "hidden" not in attrs:
+                self.visible_starts.append(attrs["data-pitch-start"])
+
+    def handle_data(self, data):
+        if self.reading_script:
+            self.scenes[-1]["script"] += data
+
+    def handle_endtag(self, tag):
+        if tag == "p" and self.reading_script:
+            self.reading_script = False
+
+
 class CourseSiteTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -103,7 +133,7 @@ class CourseSiteTest(unittest.TestCase):
         self.assertTrue({
             "story-player", "pitch-title", "pitch-play", "pitch-prev", "pitch-next",
             "pitch-close", "pitch-progress", "pitch-transcript", "pitch-voice",
-            "pitch-narrate", "motion", "forest-sound",
+            "pitch-narrate", "pitch-sound", "motion", "forest-sound",
         } <= overview.ids)
 
     def test_cinematic_assets_do_not_load_in_the_lesson_reader(self):
@@ -112,3 +142,13 @@ class CourseSiteTest(unittest.TestCase):
         for asset in ["cinema.js", "cinema.css"]:
             self.assertIn(asset, overview)
             self.assertNotIn(asset, lesson)
+
+    def test_story_has_readable_transcripts_and_an_entry_for_each_act(self):
+        story = StoryScenes(self.site / "index.html")
+        self.assertEqual(story.starts, set(range(6)))
+        self.assertEqual(story.visible_starts, [])
+        self.assertEqual([int(scene["attrs"]["data-scene"]) for scene in story.scenes], list(range(6)))
+        for scene in story.scenes:
+            with self.subTest(act=scene["attrs"]["data-scene"]):
+                self.assertFalse(scene["script_hidden"])
+                self.assertGreater(len(scene["script"].strip()), 50)
